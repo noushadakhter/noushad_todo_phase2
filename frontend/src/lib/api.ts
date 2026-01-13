@@ -9,9 +9,9 @@ async function fetchApi(
   options: RequestInit = {}
 ): Promise<any> {
   const token = getToken();
-  const headers = {
+  const headers: { [key: string]: string } = {
     "Content-Type": "application/json",
-    ...options.headers,
+    ...options.headers as { [key: string]: string },
   };
 
   if (token) {

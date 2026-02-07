@@ -29,3 +29,6 @@ yarn-error.*
 backend/__pycache__/
 backend/database.db
 backend/venv/
+
+# frontend
+frontend/node_modules/

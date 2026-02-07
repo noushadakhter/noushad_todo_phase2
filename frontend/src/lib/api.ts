@@ -91,10 +91,14 @@ export const toggleTaskCompletion = (id: string): Promise<Task> => {
 
 // Auth API Calls (assuming endpoints, adjust if different)
 export const loginUser = async (credentials: { email: string; password: string }): Promise<any> => {
+    const formBody = new URLSearchParams();
+    formBody.append('username', credentials.email);
+    formBody.append('password', credentials.password);
+
     const response = await fetch(`${API_URL}/auth/login`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(credentials),
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: formBody.toString(),
     });
 
     if (!response.ok) {
